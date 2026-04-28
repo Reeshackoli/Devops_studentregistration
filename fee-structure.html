@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fee Structure</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+background:white;
+width:500px;
+padding:35px;
+border-radius:18px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+color:#203a43;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-bottom:8px;
+color:#333;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#203a43;
+color:white;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+button:hover{
+background:#0f2027;
+}
+
+.result{
+margin-top:25px;
+padding:20px;
+background:#f1f8ff;
+border-left:5px solid #203a43;
+border-radius:10px;
+display:none;
+}
+
+.result h2{
+margin-bottom:10px;
+color:#203a43;
+}
+
+.total{
+font-size:24px;
+font-weight:bold;
+color:green;
+margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Student Fee Structure</h1>
+
+<div class="input-group">
+<label>Student Name</label>
+<input type="text" id="name" placeholder="Enter student name">
+</div>
+
+<div class="input-group">
+<label>Course</label>
+<select id="course">
+<option value="">Select Course</option>
+<option value="BCA">BCA</option>
+<option value="B.Tech">B.Tech</option>
+<option value="MBA">MBA</option>
+<option value="MCA">MCA</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Tuition Fee</label>
+<input type="number" id="tuition" placeholder="Enter tuition fee">
+</div>
+
+<div class="input-group">
+<label>Hostel Fee</label>
+<input type="number" id="hostel" placeholder="Enter hostel fee">
+</div>
+
+<div class="input-group">
+<label>Exam Fee</label>
+<input type="number" id="exam" placeholder="Enter exam fee">
+</div>
+
+<div class="input-group">
+<label>Library Fee</label>
+<input type="number" id="library" placeholder="Enter library fee">
+</div>
+
+<div class="input-group">
+<label>Discount (%)</label>
+<input type="number" id="discount" placeholder="Enter discount">
+</div>
+
+<button onclick="calculateFee()">Calculate Total Fee</button>
+
+<div class="result" id="result">
+<h2>Fee Summary</h2>
+<p id="studentInfo"></p>
+<p id="courseInfo"></p>
+<p id="feeDetails"></p>
+<p class="total" id="totalFee"></p>
+</div>
+
+</div>
+
+<script>
+function calculateFee(){
+
+let name = document.getElementById("name").value;
+let course = document.getElementById("course").value;
+
+let tuition = parseFloat(document.getElementById("tuition").value) || 0;
+let hostel = parseFloat(document.getElementById("hostel").value) || 0;
+let exam = parseFloat(document.getElementById("exam").value) || 0;
+let library = parseFloat(document.getElementById("library").value) || 0;
+let discount = parseFloat(document.getElementById("discount").value) || 0;
+
+if(name=="" || course==""){
+alert("Please enter student name and select course");
+return;
+}
+
+let total = tuition + hostel + exam + library;
+let discountAmount = (total * discount)/100;
+let finalTotal = total - discountAmount;
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("studentInfo").innerHTML =
+"<strong>Name:</strong> " + name;
+
+document.getElementById("courseInfo").innerHTML =
+"<strong>Course:</strong> " + course;
+
+document.getElementById("feeDetails").innerHTML =
+"Original Fee: ₹" + total + "<br>Discount: ₹" + discountAmount;
+
+document.getElementById("totalFee").innerHTML =
+"Final Total: ₹" + finalTotal;
+
+}
+</script>
+
+</body>
+</html>
