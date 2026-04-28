@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam History</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        overflow-x: hidden;
+        background: #0f172a;
+        color: white;
+    }
+
+    /* PARALLAX BACKGROUND */
+    .bg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1") no-repeat center/cover;
+        z-index: -2;
+        transform: scale(1.1);
+        animation: zoom 20s infinite alternate ease-in-out;
+    }
+
+    @keyframes zoom {
+        from { transform: scale(1.1); }
+        to { transform: scale(1.25); }
+    }
+
+    /* DARK OVERLAY */
+    .overlay {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(6px);
+        z-index: -1;
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 2.5rem;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    /* GRID */
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        padding: 40px;
+    }
+
+    /* CARD */
+    .card {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 25px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        transition: all 0.4s ease;
+        transform-style: preserve-3d;
+    }
+
+    .card:hover {
+        transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .card h2 {
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+    }
+
+    .card p {
+        opacity: 0.8;
+        margin: 5px 0;
+    }
+
+    .status {
+        margin-top: 10px;
+        padding: 5px 12px;
+        border-radius: 10px;
+        display: inline-block;
+        font-size: 0.8rem;
+    }
+
+    .pass {
+        background: #22c55e;
+    }
+
+    .fail {
+        background: #ef4444;
+    }
+
+    .pending {
+        background: #f59e0b;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* FLOATING EFFECT */
+    .card {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<header>📘 Exam History</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Data Structures</h2>
+        <p>Date: 12 March 2026</p>
+        <p>Marks: 85 / 100</p>
+        <span class="status pass">PASS</span>
+    </div>
+
+    <div class="card">
+        <h2>Operating Systems</h2>
+        <p>Date: 18 March 2026</p>
+        <p>Marks: 72 / 100</p>
+        <span class="status pass">PASS</span>
+    </div>
+
+    <div class="card">
+        <h2>Database Management</h2>
+        <p>Date: 22 March 2026</p>
+        <p>Marks: 40 / 100</p>
+        <span class="status fail">FAIL</span>
+    </div>
+
+    <div class="card">
+        <h2>Computer Networks</h2>
+        <p>Date: 28 March 2026</p>
+        <p>Marks: Result Awaited</p>
+        <span class="status pending">PENDING</span>
+    </div>
+
+    <div class="card">
+        <h2>Artificial Intelligence</h2>
+        <p>Date: 2 April 2026</p>
+        <p>Marks: 90 / 100</p>
+        <span class="status pass">PASS</span>
+    </div>
+
+</div>
+
+</body>
+</html>
